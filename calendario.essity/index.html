@@ -57,6 +57,7 @@
     .brand-name { font-size: 17px; font-weight: 750; }
     .brand-caption { margin-top: 2px; color: var(--muted); font-size: 12px; }
     .surface { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 12px 32px rgb(0 0 90 / 6%); }
+    .team-home-surface { border-left: 8px solid #e5007d; }
     .page-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 12px; padding: 30px 34px 25px; border-bottom: 1px solid var(--line); }
     .page-intro-copy { min-width: 0; }
     .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -71,9 +72,11 @@
     .team-year-button { display: inline-flex; align-items: center; margin: 8px 3px 0; padding: 7px 10px; border: 1px solid #b9d5e8; border-radius: 6px; background: var(--accent-soft); color: var(--accent-dark); cursor: pointer; font-size: 11px; font-weight: 700; }
     .team-year-button:hover { border-color: var(--accent); background: #dceefa; }
     .team-card { display: flex; width: 100%; min-height: 126px; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; text-align: left; cursor: pointer; transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease; }
+    .team-home-surface .team-card { background: rgb(245, 245, 245); }
     .team-card:hover { transform: translateY(-2px); border-color: #84b9dd; box-shadow: 0 8px 18px rgb(0 0 90 / 8%); }
     .team-card-main { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .team-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent-dark); font-size: 15px; font-weight: 800; }
+    .team-home-surface .team-icon { border: 1px solid var(--accent-dark); }
     .team-name { display: block; font-size: 18px; font-weight: 750; }
     .team-caption { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
     .team-count { flex: 0 0 auto; color: var(--muted); font-size: 11px; text-align: right; }
@@ -92,7 +95,7 @@
     .year-value { min-width: 54px; text-align: center; font-weight: 750; }
     .month-control-label { min-width: 72px; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
     .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; padding: 25px 30px 30px; }
-    .month-card { display: flex; min-height: 96px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; cursor: pointer; transition: border-color 140ms ease, background 140ms ease; }
+    .month-card { display: flex; min-height: 96px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: rgb(245, 245, 245); cursor: pointer; transition: border-color 140ms ease, background 140ms ease; }
     .month-card:hover { border-color: var(--accent); background: var(--accent-soft); }
     .month-name { color: var(--accent-dark); font-size: 17px; font-weight: 750; }
     .month-meta { color: var(--muted); font-size: 11px; }
@@ -1067,7 +1070,7 @@
     }
     function teamPage() {
       const management = teamById("management");
-      return `<section class="surface">
+      return `<section class="surface team-home-surface">
         <div class="page-intro"><div class="page-intro-copy"><p class="eyebrow">Teams</p><h1>Credit Management Calendar</h1><p class="intro-copy">Choose a team to view the year, its months, and each employee's schedule.</p></div><div class="team-entry">${teamCard(management)}${teamYearButton(management)}</div></div>
         <div class="team-grid">${teams.filter((team) => team.id !== management.id).map((team) => `<div class="team-entry">${teamCard(team)}${teamCountryList(team)}</div>`).join("")}</div>
       </section>`;
