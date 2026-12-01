@@ -122,6 +122,8 @@
     .market-day-more { margin-left: 1px; font-size: 7px; }
     .market-day-more.covered { color: var(--market-cover); font-weight: 800; }
     .employee-market-trigger { max-width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-weight: 700; text-align: left; }
+    .employee-market-trigger > span:first-child { display: block; }
+    .employee-market-team { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; font-weight: 500; line-height: 1.15; }
     .employee-market-trigger:hover { color: var(--accent-dark); text-decoration: underline; }
     .employee-market-trigger:disabled { cursor: not-allowed; }
     .market-day-display { display: inline-flex; min-height: 26px; align-items: center; justify-content: center; gap: 1px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
@@ -131,10 +133,11 @@
     .vacation-market-cell { overflow: visible; }
     .market-cover-trigger { position: absolute; top: 0; right: 0; z-index: 1; display: grid; width: 15px; height: 15px; place-items: center; padding: 0; border: 1px solid #fff; border-radius: 50%; background: #dff3e8; color: #17653b; cursor: pointer; font-size: 10px; font-weight: 800; line-height: 1; }
     .market-cover-trigger.missing { background: #fff0d6; color: #8a5d00; }
-    .markets-column { position: sticky; left: 188px; z-index: 1; width: 168px; min-width: 168px; max-width: 168px; padding: 5px !important; background: #fff; text-align: left !important; vertical-align: middle; }
+    .markets-column { position: sticky; left: 150px; z-index: 1; width: 112px; min-width: 112px; max-width: 112px; padding: 5px !important; background: #fff; text-align: left !important; vertical-align: middle; }
     .roster-table thead .markets-column { z-index: 5; background: #f4f4f4; }
     .person-markets { display: flex; max-height: 48px; flex-wrap: wrap; gap: 3px; overflow-y: auto; }
     .person-market-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-dark); font-size: 9px; white-space: nowrap; }
+    .person-market-chip.covered { background: var(--market-cover-soft); box-shadow: 0 0 0 1px var(--market-cover); color: var(--market-cover); }
     .person-markets-empty { color: var(--muted); font-size: 10px; }
     .market-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 30px 22px; color: var(--muted); font-size: 11px; }
     .market-code-chip { display: inline-grid; min-width: 24px; height: 20px; place-items: center; padding: 0 4px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 8px; font-weight: 800; }
@@ -175,13 +178,16 @@
     .roster-table thead .day-header th { top: 28px; z-index: 3; height: 48px; }
     .roster-table tr:last-child th, .roster-table tr:last-child td { border-bottom: 0; }
     .roster-table th:last-child, .roster-table td:last-child { border-right: 0; }
-    .person-column { position: sticky; left: 0; z-index: 1; width: 188px; min-width: 188px; max-width: 188px; padding: 7px 10px !important; background: #fff; text-align: left !important; }
+    .person-column { position: sticky; left: 0; z-index: 1; width: 150px; min-width: 150px; max-width: 150px; padding: 7px 10px !important; background: #fff; text-align: left !important; }
     .roster-table thead .person-column { background: #f4f4f4; }
     .roster-table thead .week-header .person-column { z-index: 6; }
     .roster-table thead .day-header .person-column { z-index: 5; }
     .week-group { white-space: nowrap; text-align: center !important; }
     .person-name { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
     .person-name > span { overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .person-name > span small { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; font-weight: 500; line-height: 1.15; }
+    .employee-select-trigger { max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: left; }
+    .employee-select-trigger:hover, .employee-select-trigger[aria-pressed="true"] { color: var(--accent-dark); text-decoration: underline; }
     .roster-table tbody tr.selected-person .person-column { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
     .roster-table tbody tr.selected-person .person-name > span { color: var(--accent-dark); }
     .remove-person { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; border: 1px solid #ead1d1; border-radius: 5px; background: #fff; color: #9c3d3d; cursor: pointer; font-size: 15px; }
@@ -328,8 +334,8 @@
       .employee-mini-month { padding: 7px; }
       .employee-year-controls { gap: 5px; }
       .employee-year-controls .year-control { gap: 3px; }
-      .person-column { width: 150px; min-width: 150px; max-width: 150px; }
-      .markets-column { left: 150px; width: 132px; min-width: 132px; max-width: 132px; }
+      .person-column { width: 120px; min-width: 120px; max-width: 120px; }
+      .markets-column { left: 120px; width: 96px; min-width: 96px; max-width: 96px; }
       .holiday-panel, .empty-roster, .annual-summary { margin-right: 12px; margin-left: 12px; }
       .annual-summary { padding: 14px 10px; }
       .legend { margin-right: 12px; margin-left: 12px; }
@@ -348,7 +354,7 @@
       )
       : null;
     const teams = [
-      { id: "management", name: "Management" },
+      { id: "management", name: "Management", countries: [] },
       {
         id: "carla",
         name: "Carla's Team",
@@ -360,6 +366,9 @@
         countries: ["Germany", "France", "Austria", "Switzerland", "Hungary", "Poland", "Czechia", "Slovakia", "Greece", "Romania", "Sweden", "Denmark", "Norway", "Finland", "Estonia", "Lithuania", "Latvia", "Dubai"]
       }
     ];
+    teams.find((team) => team.id === "management").countries = [...new Set(
+      teams.filter((team) => team.id !== "management").flatMap((team) => team.countries || [])
+    )];
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const markTypes = {
@@ -387,7 +396,7 @@
     };
     const storageKey = "calendario-essity-data-v1";
     const app = document.querySelector("#app");
-    const state = { view: "availability", page: "teams", team: "", year: new Date().getFullYear(), month: new Date().getMonth(), pendingMark: null, pendingMarket: null, pendingMarketCover: null, dragMark: null, annualPerson: "", selectedEmployee: "", employeeInput: "" };
+    const state = { view: "availability", page: "teams", team: "", year: new Date().getFullYear(), month: new Date().getMonth(), pendingMark: null, pendingMarket: null, pendingMarketCover: null, dragMark: null, annualPerson: "", selectedEmployee: "", selectedTeam: "", employeeInput: "" };
     let storageError = "";
     let storageUsable = false;
     let saveInProgress = false;
@@ -712,6 +721,34 @@
       return `<div class="sync-banner${syncStatusKind === "error" ? " error" : ""}" role="${role}">${escapeHTML(message)}</div>`;
     }
     function teamById(id) { return teams.find((team) => team.id === id); }
+    function operationalTeamIds() {
+      return teams.filter((team) => team.id !== "management" && team.countries?.length).map((team) => team.id);
+    }
+    function calendarPeople(teamId) {
+      const sourceTeamIds = teamId === "management" ? operationalTeamIds() : [teamId];
+      return sourceTeamIds.flatMap((sourceTeamId) =>
+        (data.employees[sourceTeamId] || []).map((person) => ({ team: sourceTeamId, person }))
+      );
+    }
+    function marketTeamId(market) {
+      return teams.find((team) => team.id !== "management" && team.countries?.includes(market))?.id || "";
+    }
+    function aggregatePeople(teamId) {
+      if (teamId !== "management") return data.employees[teamId] || [];
+      const people = new Map();
+      operationalTeamIds().forEach((id) => {
+        (data.employees[id] || []).forEach((person) => {
+          if (!people.has(normalizeName(person))) people.set(normalizeName(person), person);
+        });
+      });
+      return [...people.values()].sort((a, b) => a.localeCompare(b, "pt-PT"));
+    }
+    function marketPeople(teamId) {
+      return calendarPeople(teamId);
+    }
+    function marketPersonKey(teamId, person) {
+      return `${teamId}:${normalizeName(person)}`;
+    }
     function initials(name) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase(); }
     function flagEmoji(code) {
       if (!/^[A-Z]{2}$/.test(code)) return "🌎";
@@ -829,11 +866,11 @@
         marketNames.add(market);
         countriesForMarket(market).forEach(({ code }) => countryCodes.add(code));
       };
-      data.employees[teamId].forEach((person) => {
-        marketsForPersonMonth(teamId, year, month, person).forEach(addCountryCodes);
+      marketPeople(teamId).forEach(({ team: sourceTeamId, person }) => {
+        marketsForPersonMonth(sourceTeamId, year, month, person).forEach(addCountryCodes);
       });
       dailyMarketMarksForMonth(teamId, year, month).forEach((mark) => {
-        const personKey = normalizeName(mark.person);
+        const personKey = marketPersonKey(mark.team, mark.person);
         addCountryCodes(mark.market);
         const assignmentKey = `${personKey}|${mark.date}`;
         if (!assignments.has(assignmentKey)) assignments.set(assignmentKey, { personKey, date: mark.date, codes: new Set() });
@@ -878,6 +915,10 @@
       const [year, month] = date.split("-").map(Number);
       marketHolidayViews.delete(`${teamId}:${year}:${month - 1}`);
     }
+    function invalidateTeamMarketHolidayViews(teamId, date) {
+      invalidateTeamMarketHolidayViews(teamId, date);
+      if (teamId !== "management") invalidateMarketHolidayView("management", date);
+    }
     function isLeapYear(year) { return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0); }
     function monthDays(year, month) { return new Date(Date.UTC(year, month + 1, 0)).getUTCDate(); }
     function weekdayIndex(year, month, day) { return (new Date(Date.UTC(year, month, day)).getUTCDay() + 6) % 7; }
@@ -893,9 +934,13 @@
     }
     function marksForMonth(teamId, year, month) {
       const prefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
-      return data.marks.filter((mark) => mark.team === teamId && mark.date.startsWith(prefix));
+      const visibleTeams = teamId === "management" ? operationalTeamIds() : [teamId];
+      return data.marks.filter((mark) => visibleTeams.includes(mark.team) && mark.date.startsWith(prefix));
     }
     function hasVacationMark(teamId, person, date) {
+      if (teamId === "management") {
+        return operationalTeamIds().some((id) => hasVacationMark(id, person, date));
+      }
       return data.marks.some((mark) =>
         mark.team === teamId && mark.date === date && mark.kind === "vacation" &&
         normalizeName(mark.person) === normalizeName(person)
@@ -918,6 +963,13 @@
       ).map((mark) => mark.date)).size;
     }
     function marketsForPersonMonth(teamId, year, month, person) {
+      if (teamId === "management") {
+        const result = new Set();
+        operationalTeamIds().forEach((id) => {
+          marketsForPersonMonth(id, year, month, person).forEach((market) => result.add(market));
+        });
+        return result;
+      }
       const personKey = normalizeName(person);
       const hasPlan = data.marketPlans.some((plan) =>
         plan.team === teamId && plan.year === year && plan.month === month &&
@@ -942,6 +994,9 @@
       ]);
     }
     function dailyMarketMarksForMonth(teamId, year, month) {
+      if (teamId === "management") {
+        return operationalTeamIds().flatMap((id) => dailyMarketMarksForMonth(id, year, month));
+      }
       const prefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
       const plans = data.marketPlans.filter((plan) =>
         plan.team === teamId && plan.year === year && plan.month === month
@@ -974,13 +1029,20 @@
       return result;
     }
     function marketCoverFor(teamId, date, owner, market) {
+      if (teamId === "management") {
+        const sourceTeamId = marketTeamId(market);
+        if (!sourceTeamId) return undefined;
+        return marketCoverFor(sourceTeamId, date, owner, market);
+      }
       return data.marketCovers.find((cover) =>
         cover.team === teamId && cover.date === date && cover.market === market &&
         normalizeName(cover.owner) === normalizeName(owner)
       );
     }
     function markedPeopleCount(teamId, year, month) {
-      return new Set(marksForMonth(teamId, year, month).map((mark) => normalizeName(mark.person))).size;
+      return new Set(marksForMonth(teamId, year, month).map((mark) =>
+        teamId === "management" ? `${mark.team}:${normalizeName(mark.person)}` : normalizeName(mark.person)
+      )).size;
     }
     function crumb(label, page) {
       return `<button type="button" class="crumb" data-page="${page}">${escapeHTML(label)}</button>`;
@@ -989,8 +1051,12 @@
       return `<header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">E</div><div><div class="brand-name">essity · Credit Management</div><div class="brand-caption">Team and availability planning</div></div></div><nav class="view-switch" aria-label="Planning views"><button type="button" class="view-button" data-view="availability" aria-pressed="${state.view === "availability"}">Availability calendar</button><button type="button" class="view-button" data-view="markets" aria-pressed="${state.view === "markets"}">Market distribution</button></nav></header>`;
     }
     function teamCard(team) {
-      const people = new Set(data.marks.filter((mark) => mark.team === team.id).map((mark) => normalizeName(mark.person)));
-      return `<button type="button" class="team-card" data-team="${team.id}"><span class="team-card-main"><span class="team-icon" aria-hidden="true">${initials(team.name.slice(0, 1))}</span><span><span class="team-name">${escapeHTML(team.name)}</span><span class="team-caption">View 12 months</span></span></span><span class="team-count"><strong>${people.size}</strong>${people.size === 1 ? "employee" : "employees"}</span></button>`;
+      const visibleTeams = team.id === "management" ? operationalTeamIds() : [team.id];
+      const people = new Set(data.marks.filter((mark) => visibleTeams.includes(mark.team)).map((mark) =>
+        team.id === "management" ? `${mark.team}:${normalizeName(mark.person)}` : normalizeName(mark.person)
+      ));
+      const count = people.size;
+      return `<button type="button" class="team-card" data-team="${team.id}"><span class="team-card-main"><span class="team-icon" aria-hidden="true">${initials(team.name.slice(0, 1))}</span><span><span class="team-name">${escapeHTML(team.name)}</span><span class="team-caption">View 12 months</span></span></span><span class="team-count"><strong>${count}</strong>${count === 1 ? "employee" : "employees"}</span></button>`;
     }
     function teamCountryList(team) {
       if (!team.countries?.length) return "";
@@ -1007,13 +1073,17 @@
       </section>`;
     }
     function marketTeamCard(team) {
-      return `<button type="button" class="team-card" data-market-team="${team.id}"><span class="team-card-main"><span class="team-icon" aria-hidden="true">${initials(team.name.slice(0, 1))}</span><span><span class="team-name">${escapeHTML(team.name)}</span><span class="team-caption">Choose markets by employee</span></span></span><span class="team-count"><strong>${team.countries.length}</strong>markets</span></button>`;
+      return `<button type="button" class="team-card" data-market-team="${team.id}"><span class="team-card-main"><span class="team-icon" aria-hidden="true">${initials(team.name.slice(0, 1))}</span><span><span class="team-name">${escapeHTML(team.name)}</span><span class="team-caption">${team.id === "management" ? "All teams aggregated" : "Choose markets by employee"}</span></span></span><span class="team-count"><strong>${team.countries.length}</strong>markets</span></button>`;
     }
     function marketTeamsPage() {
-      const marketTeams = teams.filter((team) => team.countries?.length);
-      return `<section class="surface"><div class="page-intro"><div class="page-intro-copy"><p class="eyebrow">Market distribution</p><h1>Choose a team</h1><p class="intro-copy">Assign one or more markets to each employee on each calendar day. Each team uses its own market list.</p></div></div><div class="market-team-grid">${marketTeams.map(marketTeamCard).join("")}</div></section>`;
+      const management = teamById("management");
+      const marketTeams = teams.filter((team) => team.id !== management.id && team.countries?.length);
+      return `<section class="surface">
+        <div class="page-intro"><div class="page-intro-copy"><p class="eyebrow">Market distribution</p><h1>Choose a team</h1><p class="intro-copy">Assign markets to each employee by day. Management shows the combined view of Carla's Team and Angela's Team.</p></div><div class="team-entry">${marketTeamCard(management)}</div></div>
+        <div class="market-team-grid">${marketTeams.map(marketTeamCard).join("")}</div>
+      </section>`;
     }
-    function marketDistributionTable(team, people, dailyMarks, marketsByPerson, marketSelections, marketHolidayView) {
+    function marketDistributionTable(team, people, dailyMarks, marketsByPerson, coveredMarketsByPerson, marketSelections, marketHolidayView) {
       const days = monthDays(state.year, state.month);
       const weekGroups = [];
       for (let day = 1; day <= days; day += 1) {
@@ -1033,28 +1103,31 @@
         const label = `${day} ${months[state.month]}${weekend ? " — Weekend" : ""}`;
         return `<th scope="col" class="day-column${weekend ? " weekend" : ""}" title="${escapeHTML(label)}" aria-label="${escapeHTML(label)}"><span>${day}</span><small>${weekday}</small><span class="holiday-dot" aria-hidden="true"></span></th>`;
       }).join("");
-      const rows = people.map((person) => {
+      const isManagementOverview = team.id === "management";
+      const rows = people.map(({ team: sourceTeamId, person }) => {
         const personKey = normalizeName(person);
+        const rowKey = marketPersonKey(sourceTeamId, person);
+        const sourceTeam = teamById(sourceTeamId);
         const cells = Array.from({ length: days }, (_, index) => {
           const day = index + 1;
           const date = dateKey(state.year, state.month, day);
           const weekend = isWeekend(state.year, state.month, day);
-          const marketHolidayNames = marketHolidayView.byDailyPerson.get(personKey)?.get(date) || [];
+          const marketHolidayNames = marketHolidayView.byDailyPerson.get(rowKey)?.get(date) || [];
           const marketHoliday = marketHolidayNames.length > 0;
           const currentMarks = dailyMarks.filter((mark) =>
-            mark.team === team.id && mark.date === date && normalizeName(mark.person) === personKey
+            mark.team === sourceTeamId && mark.date === date && normalizeName(mark.person) === personKey
           );
           const assignedMarkets = currentMarks.map((mark) => mark.market);
-          const onVacation = hasVacationMark(team.id, person, date);
+          const onVacation = hasVacationMark(sourceTeamId, person, date);
           if (onVacation) {
-            const ownerMarkets = [...(marketSelections.get(personKey) || [])];
+            const ownerMarkets = [...(marketSelections.get(rowKey) || [])];
             const missingCover = ownerMarkets.some((market) => {
-              const cover = marketCoverFor(team.id, date, person, market);
-              return !cover || hasVacationMark(team.id, cover.person, date);
+              const cover = marketCoverFor(sourceTeamId, date, person, market);
+              return !cover || hasVacationMark(sourceTeamId, cover.person, date);
             });
-            const label = `${person} is on vacation on ${day} ${months[state.month]} ${state.year}.`;
+            const label = `${person} from ${sourceTeam.name} is on vacation on ${day} ${months[state.month]} ${state.year}.`;
             const coverControl = ownerMarkets.length
-              ? `<button type="button" class="market-cover-trigger${missingCover ? " missing" : ""}" data-action="choose-market-cover" data-person="${escapeHTML(person)}" data-date="${date}" aria-label="Assign market cover for ${escapeHTML(person)} on ${day} ${months[state.month]}" title="${missingCover ? "One or more markets need a cover" : "Edit market cover"}">${missingCover ? "!" : "✓"}</button>`
+              ? `<button type="button" class="market-cover-trigger${missingCover ? " missing" : ""}" data-action="choose-market-cover" data-team="${sourceTeamId}" data-person="${escapeHTML(person)}" data-date="${date}" aria-label="Assign market cover for ${escapeHTML(person)} from ${escapeHTML(sourceTeam.name)} on ${day} ${months[state.month]}" title="${missingCover ? "One or more markets need a cover" : "Edit market cover"}">${missingCover ? "!" : "✓"}</button>`
               : "";
             return `<td class="mark-cell vacation-market-cell${weekend ? " weekend" : ""}" title="${escapeHTML(label)}"><button type="button" class="market-day-display vacation" aria-label="${escapeHTML(label)}" disabled>V</button>${coverControl}</td>`;
           }
@@ -1065,7 +1138,7 @@
           const label = `${assignmentLabel}${marketHoliday ? ` National public holiday: ${marketHolidayNames.join("; ")}.` : ""}`;
           const orderedMarks = [...currentMarks].sort((a, b) => Number(Boolean(b.coveredFor)) - Number(Boolean(a.coveredFor)));
           const renderMarketFlag = (mark) =>
-            `<span class="market-assignment-flag${mark.coveredFor ? " covered" : ""}" title="${escapeHTML(mark.coveredFor ? `${mark.market} — Temporary cover for ${mark.coveredFor}` : mark.market)}">${marketFlag(mark.market)}</span>`;
+            `<span class="market-assignment-flag${mark.coveredFor ? " covered" : ""}" title="${escapeHTML(`${teamById(mark.team)?.name || ""} · ${mark.coveredFor ? `${mark.market} — Temporary cover for ${mark.coveredFor}` : mark.market}`)}">${marketFlag(mark.market)}</span>`;
           const hasCoveredOverflow = orderedMarks.slice(1).some((mark) => mark.coveredFor);
           const visibleFlags = orderedMarks.length > 2
             ? `${renderMarketFlag(orderedMarks[0])}<span class="market-day-more${hasCoveredOverflow ? " covered" : ""}" title="${hasCoveredOverflow ? "Includes temporary absence cover" : "More assigned markets"}">+${orderedMarks.length - 1}</span>`
@@ -1074,43 +1147,55 @@
               : "—";
           return `<td class="mark-cell${weekend ? " weekend" : ""}${marketHoliday ? " market-holiday" : ""}" title="${escapeHTML(label)}"><span class="market-day-display" aria-label="${escapeHTML(label)}">${visibleFlags}</span>${marketHoliday ? '<span class="market-holiday-indicator" aria-hidden="true">●</span>' : ""}</td>`;
         }).join("");
-        const managedMarkets = team.countries.filter((market) => marketsByPerson.get(personKey)?.has(market));
+        const managedMarkets = sourceTeam.countries.filter((market) => marketsByPerson.get(rowKey)?.has(market));
         const marketSummary = managedMarkets.length
-          ? `<div class="person-markets" aria-label="Markets managed this month: ${escapeHTML(managedMarkets.join(", "))}">${managedMarkets.map((market) => `<span class="person-market-chip" title="${escapeHTML(market)}">${marketFlag(market)} ${escapeHTML(market)}</span>`).join("")}</div>`
+          ? `<div class="person-markets" aria-label="Markets managed this month: ${escapeHTML(managedMarkets.join(", "))}">${managedMarkets.map((market) => {
+            const covered = coveredMarketsByPerson.get(rowKey)?.has(market);
+            const title = covered ? `${market} - Temporary absence cover` : market;
+            return `<span class="person-market-chip${covered ? " covered" : ""}" title="${escapeHTML(title)}">${marketFlag(market)}</span>`;
+          }).join("")}</div>`
           : `<span class="person-markets-empty">—</span>`;
-        return `<tr data-person-row="${escapeHTML(person)}"><th scope="row" class="person-column"><button type="button" class="employee-market-trigger" data-action="choose-employee-markets" data-person="${escapeHTML(person)}" aria-label="Choose markets for ${escapeHTML(person)} in ${months[state.month]} ${state.year}" title="Choose markets for ${months[state.month]}" ${storageUsable ? "" : "disabled"}>${escapeHTML(person)}</button></th><td class="markets-column">${marketSummary}</td>${cells}</tr>`;
+        const teamLabel = isManagementOverview ? `<small class="employee-market-team">${escapeHTML(sourceTeam.name)}</small>` : "";
+        return `<tr data-team="${sourceTeamId}" data-person-row="${escapeHTML(person)}"><th scope="row" class="person-column"><button type="button" class="employee-market-trigger" data-action="choose-employee-markets" data-team="${sourceTeamId}" data-person="${escapeHTML(person)}" aria-label="Choose markets for ${escapeHTML(person)} from ${escapeHTML(sourceTeam.name)} in ${months[state.month]} ${state.year}" title="Choose markets for ${months[state.month]}" ${storageUsable ? "" : "disabled"}><span>${escapeHTML(person)}</span>${teamLabel}</button></th><td class="markets-column">${marketSummary}</td>${cells}</tr>`;
       }).join("");
-        return `<div class="table-wrap" role="region" aria-label="Daily market assignments for ${escapeHTML(team.name)} in ${months[state.month]} ${state.year}" tabindex="0"><table class="roster-table"><thead><tr class="week-header"><th scope="col" class="person-column">Week</th><th scope="col" class="markets-column" rowspan="2">Markets in management</th>${weekHeaderCells}</tr><tr class="day-header"><th scope="col" class="person-column">Employee</th>${headerCells}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        return `<div class="table-wrap" role="region" aria-label="Daily market assignments for ${escapeHTML(team.name)} in ${months[state.month]} ${state.year}" tabindex="0"><table class="roster-table"><thead><tr class="week-header"><th scope="col" class="person-column">Week</th><th scope="col" class="markets-column" rowspan="2">Markets in management</th>${weekHeaderCells}</tr><tr class="day-header"><th scope="col" class="person-column">${isManagementOverview ? "Employee · Team" : "Employee"}</th>${headerCells}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     function marketDistributionPage() {
       const team = teamById(state.team);
       if (!team?.countries?.length) return marketTeamsPage();
-      const people = data.employees[team.id];
+      const people = marketPeople(team.id);
       const dailyMarks = dailyMarketMarksForMonth(team.id, state.year, state.month);
       const marketHolidayView = assignedMarketHolidayView(team.id, state.year, state.month);
-      const marketSelections = new Map(people.map((person) => [
-        normalizeName(person),
-        marketsForPersonMonth(team.id, state.year, state.month, person)
+      const marketSelections = new Map(people.map(({ team: sourceTeamId, person }) => [
+        marketPersonKey(sourceTeamId, person),
+        marketsForPersonMonth(sourceTeamId, state.year, state.month, person)
       ]));
       const marketsByPerson = new Map();
-      people.forEach((person) => {
-        const personKey = normalizeName(person);
+      people.forEach(({ team: sourceTeamId, person }) => {
+        const personKey = marketPersonKey(sourceTeamId, person);
         marketsByPerson.set(personKey, new Set(marketSelections.get(personKey)));
       });
       dailyMarks.forEach((mark) => {
-        const key = normalizeName(mark.person);
+        const key = marketPersonKey(mark.team, mark.person);
         if (!marketsByPerson.has(key)) marketsByPerson.set(key, new Set());
         marketsByPerson.get(key).add(mark.market);
       });
+      const coveredMarketsByPerson = new Map();
+      dailyMarks.forEach((mark) => {
+        if (!mark.coveredFor) return;
+        const key = marketPersonKey(mark.team, mark.person);
+        if (!coveredMarketsByPerson.has(key)) coveredMarketsByPerson.set(key, new Set());
+        coveredMarketsByPerson.get(key).add(mark.market);
+      });
       const unassignedMarkets = [];
-      people.forEach((owner) => {
-        const ownerMarkets = marketSelections.get(normalizeName(owner)) || new Set();
+      people.forEach(({ team: sourceTeamId, person: owner }) => {
+        const ownerMarkets = marketSelections.get(marketPersonKey(sourceTeamId, owner)) || new Set();
         for (let day = 1; day <= monthDays(state.year, state.month); day += 1) {
           const date = dateKey(state.year, state.month, day);
-          if (!hasVacationMark(team.id, owner, date)) continue;
+          if (!hasVacationMark(sourceTeamId, owner, date)) continue;
           ownerMarkets.forEach((market) => {
-            const cover = marketCoverFor(team.id, date, owner, market);
-            if (!cover || hasVacationMark(team.id, cover.person, date)) {
+            const cover = marketCoverFor(sourceTeamId, date, owner, market);
+            if (!cover || hasVacationMark(sourceTeamId, cover.person, date)) {
               unassignedMarkets.push({ owner, market, date });
             }
           });
@@ -1119,9 +1204,9 @@
       const coverageNote = unassignedMarkets.length
         ? `<p class="market-legacy-note" role="alert">${unassignedMarkets.length} market ${unassignedMarkets.length === 1 ? "cover is" : "covers are"} still unassigned during vacation. Use the ! control in the vacation cell to choose an available colleague.</p>`
         : "";
-      const employeeCount = new Set(dailyMarks.map((mark) => normalizeName(mark.person))).size;
+      const employeeCount = new Set(dailyMarks.map((mark) => marketPersonKey(mark.team, mark.person))).size;
       const content = people.length
-        ? `<p class="market-help">Click an employee's name to choose their markets for the month. They are assigned automatically on non-vacation days. Use the ! control on a V day to choose a colleague to cover each market. The same market may be assigned to more than one employee.</p>${coverageNote}<p class="market-help">${dailyMarks.length} daily market ${dailyMarks.length === 1 ? "assignment" : "assignments"} this month across ${employeeCount} ${employeeCount === 1 ? "employee" : "employees"}.</p>${marketDistributionTable(team, people, dailyMarks, marketsByPerson, marketSelections, marketHolidayView)}`
+        ? `<p class="market-help">Click an employee's name to choose their markets for the month. They are assigned automatically on non-vacation days. Use the ! control on a V day to choose a colleague to cover each market. The same market may be assigned to more than one employee.</p>${coverageNote}<p class="market-help">${dailyMarks.length} daily market ${dailyMarks.length === 1 ? "assignment" : "assignments"} this month across ${employeeCount} ${employeeCount === 1 ? "employee" : "employees"}.</p>${marketDistributionTable(team, people, dailyMarks, marketsByPerson, coveredMarketsByPerson, marketSelections, marketHolidayView)}`
         : `<p class="empty-roster">Add employees in the Availability calendar before assigning markets.</p>`;
       const marketLegend = people.length
         ? `<div class="market-legend"><span class="market-code-chip" aria-hidden="true">🇵🇹</span>Assigned market <span class="market-code-chip market-cover-code-chip" aria-hidden="true">🇵🇹</span>Temporary absence cover <span class="market-code-chip" aria-hidden="true">V</span>Vacation; market assignment disabled <span class="market-code-chip" aria-hidden="true">!</span>Unassigned vacation cover <span class="market-holiday-legend-dot" aria-hidden="true">●</span>Holiday in the assigned market</div>`
@@ -1133,14 +1218,18 @@
     }
     function monthsPage() {
       const team = teamById(state.team);
-      const allPeople = data.employees[state.team];
+      const allPeople = calendarPeople(state.team);
+      const isManagementOverview = state.team === "management";
+      const employeeList = allPeople.map(({ team: sourceTeamId, person }) =>
+        `<li>${escapeHTML(person)}${isManagementOverview ? ` — ${escapeHTML(teamById(sourceTeamId).name)}` : ""}</li>`
+      ).join("");
       return `<section class="surface">
         <div class="subhead"><nav class="crumbs" aria-label="Breadcrumb">${crumb("Teams", "teams")}<span class="crumb-separator">/</span><span>${team.name}</span></nav><div class="subhead-row"><div><p class="eyebrow">Team ${team.name}</p><h1>Choose a month</h1></div>${yearControl()}</div></div>
         <div class="month-grid">${months.map((month, index) => {
           const count = markedPeopleCount(state.team, state.year, index);
           return `<button type="button" class="month-card" data-month="${index}"><span class="month-name">${month}</span><span class="month-meta">${count} ${count === 1 ? "employee with marks" : "employees with marks"}</span></button>`;
         }).join("")}</div>
-        <div class="month-roster"><strong>${allPeople.length} ${allPeople.length === 1 ? "employee registered" : "employees registered"} in this team</strong>${allPeople.length ? `<ul>${allPeople.map((name) => `<li>${escapeHTML(name)}</li>`).join("")}</ul>` : ""}</div>
+        <div class="month-roster"><strong>${allPeople.length} ${allPeople.length === 1 ? "employee registered" : "employees registered"} ${isManagementOverview ? "across both teams" : "in this team"}</strong>${allPeople.length ? `<ul>${employeeList}</ul>` : ""}</div>
       </section>`;
     }
     function teamYearMonth(month, holidays, marksByDate, includeTeam, readOnly) {
@@ -1186,13 +1275,13 @@
         marksByDate.get(mark.date).push(mark);
       });
       const holidays = getHolidays(state.year);
-      const monthCards = months.map((_, month) => teamYearMonth(month, holidays, marksByDate, isManagementOverview, isManagementOverview)).join("");
+      const monthCards = months.map((_, month) => teamYearMonth(month, holidays, marksByDate, isManagementOverview, false)).join("");
       const description = isManagementOverview
-        ? "Global annual view of marks across Carla's Team and Angela's Team. Open either team to manage its schedule."
+        ? "Global annual view of marks across Carla's Team and Angela's Team. Select a month to view and edit both teams together."
         : "Select a month to view and edit the team's schedule. Employee initials identify each marked day.";
       const teamLegend = isManagementOverview ? "<span>C- identifies Carla's Team · A- identifies Angela's Team</span>" : "";
       const browseButton = isManagementOverview
-        ? `<button type="button" class="crumb team-year-months-link" data-page="teams">Browse teams</button>`
+        ? `<button type="button" class="crumb team-year-months-link" data-page="months">Browse the month list</button>`
         : `<button type="button" class="crumb team-year-months-link" data-page="months">Browse the month list</button>`;
       return `<section class="surface">
         <div class="subhead"><nav class="crumbs" aria-label="Breadcrumb">${crumb("Teams", "teams")}<span class="crumb-separator">/</span><span>${escapeHTML(team.name)} · Annual calendar</span></nav><div class="subhead-row"><div><p class="eyebrow">${escapeHTML(team.name)} · Team overview</p><h1>${state.year}</h1><p class="intro-copy">${description}</p></div>${yearControl()}</div>${browseButton}</div>
@@ -1245,7 +1334,7 @@
         : `<p>${view.loading ? "Waiting for holiday data…" : emptyMessage}</p>`;
       return `<section class="market-holiday-table" aria-labelledby="market-holiday-table-title"><h2 id="market-holiday-table-title">National holidays by country</h2>${status}${table}${sourceNote}${regionNote}${estimateNote}</section>`;
     }
-    function rosterTable(people, holidays) {
+    function rosterTable(people, holidays, isManagementOverview = false) {
       const days = monthDays(state.year, state.month);
       const weekGroups = [];
       for (let day = 1; day <= days; day += 1) {
@@ -1266,37 +1355,45 @@
         const label = `${day} ${months[state.month]}${holiday ? ` — National public holiday: ${holiday}` : ""}${weekend ? " — Weekend" : ""}`;
         return `<th scope="col" class="day-column${weekend ? " weekend" : ""}${holiday ? " holiday" : ""}" title="${escapeHTML(label)}" aria-label="${escapeHTML(label)}"><span>${day}</span><small>${weekday}</small><span class="holiday-dot" aria-hidden="true">${holiday ? "●" : ""}</span></th>`;
       }).join("");
-      const rows = people.map((person) => {
+      const rows = people.map(({ team: sourceTeamId, person }) => {
         const personKey = normalizeName(person);
-        const selected = normalizeName(state.selectedEmployee) === personKey;
+        const selected = state.selectedTeam === sourceTeamId && normalizeName(state.selectedEmployee) === personKey;
+        const canEdit = selected;
         const row = Array.from({ length: days }, (_, index) => {
           const day = index + 1;
           const date = dateKey(state.year, state.month, day);
           const weekend = isWeekend(state.year, state.month, day);
           const holidayName = holidays.get(date);
           const holiday = Boolean(holidayName);
-          const currentMark = data.marks.find((mark) => mark.team === state.team && mark.date === date && normalizeName(mark.person) === personKey);
+          const currentMark = data.marks.find((mark) => mark.team === sourceTeamId && mark.date === date && normalizeName(mark.person) === personKey);
           const currentType = currentMark ? markTypes[currentMark.kind] : null;
           const holidayLabel = holiday ? ` National public holiday: ${holidayName}.` : "";
           const selectedLabel = (currentType
             ? `${currentType.name} for ${person} on ${day} ${months[state.month]} ${state.year}. Click to change type or drag to an adjacent empty weekday.`
             : `Choose a mark type for ${person} on ${day} ${months[state.month]} ${state.year}.`) + holidayLabel;
-          const unselectedLabel = `Choose ${person} in the employee field before changing this mark.`;
-          const label = selected ? selectedLabel : `${unselectedLabel}${holidayLabel}`;
+          const label = canEdit
+            ? selectedLabel
+            : `Select ${person} by clicking their name before changing this mark.${holidayLabel}`;
           const triggerClass = currentMark ? ` ${currentMark.kind}` : "";
-          const draggable = storageUsable && selected && Boolean(currentMark) && !weekend;
-          return `<td class="mark-cell${weekend ? " weekend" : ""}${holiday ? " holiday" : ""}"${holiday ? ` title="${escapeHTML(holidayName)}"` : ""}><button type="button" class="mark-trigger${triggerClass}" data-action="choose-mark" data-person="${escapeHTML(person)}" data-date="${date}" data-mark-kind="${currentMark?.kind || ""}" data-selected-label="${escapeHTML(selectedLabel)}" data-unselected-label="${escapeHTML(`${unselectedLabel}${holidayLabel}`)}" draggable="${draggable}" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" aria-pressed="${Boolean(currentMark)}" title="${escapeHTML(label)}" ${storageUsable && selected ? "" : "disabled"}>${currentType?.code || "+"}</button></td>`;
+          const draggable = storageUsable && canEdit && Boolean(currentMark) && !weekend;
+          return `<td class="mark-cell${weekend ? " weekend" : ""}${holiday ? " holiday" : ""}"${holiday ? ` title="${escapeHTML(holidayName)}"` : ""}><button type="button" class="mark-trigger${triggerClass}" data-action="choose-mark" data-team="${sourceTeamId}" data-person="${escapeHTML(person)}" data-date="${date}" data-mark-kind="${currentMark?.kind || ""}" draggable="${draggable}" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" aria-pressed="${Boolean(currentMark)}" title="${escapeHTML(label)}" ${storageUsable && canEdit ? "" : "disabled"}>${currentType?.code || "+"}</button></td>`;
         }).join("");
-        return `<tr data-person-row="${escapeHTML(person)}"${selected ? ' class="selected-person"' : ""}><th scope="row" class="person-column"><div class="person-name"><span title="${escapeHTML(person)}">${escapeHTML(person)}</span><button type="button" class="remove-person" data-action="remove-person" data-person="${escapeHTML(person)}" aria-label="Remove ${escapeHTML(person)} and all of their marks" title="Remove employee">×</button></div></th>${row}</tr>`;
+        const teamLabel = isManagementOverview ? `<small>${escapeHTML(teamById(sourceTeamId).name)}</small>` : "";
+        const removeButton = isManagementOverview ? "" : `<button type="button" class="remove-person" data-action="remove-person" data-person="${escapeHTML(person)}" aria-label="Remove ${escapeHTML(person)} and all of their marks" title="Remove employee">×</button>`;
+        return `<tr data-team="${sourceTeamId}" data-person-row="${escapeHTML(person)}"${selected ? ' class="selected-person"' : ""}><th scope="row" class="person-column"><div class="person-name"><span title="${escapeHTML(person)}"><button type="button" class="employee-select-trigger" data-action="select-employee" data-team="${sourceTeamId}" data-person="${escapeHTML(person)}" aria-pressed="${selected}">${escapeHTML(person)}</button>${teamLabel}</span>${removeButton}</div></th>${row}</tr>`;
       }).join("");
-      return `<div class="table-wrap" role="region" aria-label="Daily employee marks for ${months[state.month]}" tabindex="0"><table class="roster-table"><thead><tr class="week-header"><th scope="col" class="person-column">Week</th>${weekHeaderCells}</tr><tr class="day-header"><th scope="col" class="person-column">Employee</th>${headerCells}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      return `<div class="table-wrap" role="region" aria-label="Daily employee marks for ${months[state.month]}" tabindex="0"><table class="roster-table"><thead><tr class="week-header"><th scope="col" class="person-column">Week</th>${weekHeaderCells}</tr><tr class="day-header"><th scope="col" class="person-column">${isManagementOverview ? "Employee · Team" : "Employee"}</th>${headerCells}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    function annualSummary(people) {
+    function annualSummary(people, isManagementOverview = false) {
       if (!people.length) return "";
-      const totals = new Map(people.map((person) => [normalizeName(person), { person, vacation: 0, quotaUsed: 0, home: 0 }]));
+      const sourceTeams = new Set(people.map(({ team }) => team));
+      const totals = new Map(people.map(({ team, person }) => [
+        `${team}:${normalizeName(person)}`,
+        { team, person, vacation: 0, quotaUsed: 0, home: 0 }
+      ]));
       const holidays = getHolidays(state.year);
-      data.marks.filter((mark) => mark.team === state.team && mark.date.startsWith(`${state.year}-`)).forEach((mark) => {
-        const total = totals.get(normalizeName(mark.person));
+      data.marks.filter((mark) => sourceTeams.has(mark.team) && mark.date.startsWith(`${state.year}-`)).forEach((mark) => {
+        const total = totals.get(`${mark.team}:${normalizeName(mark.person)}`);
         if (!total) return;
         if (mark.kind === "vacation") {
           total.vacation += 1;
@@ -1305,28 +1402,33 @@
           total.home += 1;
         }
       });
-      const rows = [...totals.values()].map(({ person, vacation, quotaUsed, home }) => {
-        const quota = vacationQuotaFor(state.team, state.year, person);
+      const rows = [...totals.values()].map(({ team, person, vacation, quotaUsed, home }) => {
+        const quota = vacationQuotaFor(team, state.year, person);
         const remaining = quota == null ? null : quota - quotaUsed;
         const remainingMarkup = remaining == null
           ? "—"
           : remaining < 0
             ? `<span class="vacation-quota-over">Over by ${Math.abs(remaining)}</span>`
             : remaining;
-        return `<tr><td><button type="button" class="employee-year-link" data-action="show-year" data-person="${escapeHTML(person)}" aria-label="View ${escapeHTML(person)}'s annual plan">${escapeHTML(person)}</button></td><td>${vacation}</td><td><input class="vacation-quota-input" type="number" min="0" max="366" step="1" inputmode="numeric" data-action="set-vacation-quota" data-person="${escapeHTML(person)}" data-year="${state.year}" value="${quota == null ? "" : quota}" aria-label="Annual vacation quota for ${escapeHTML(person)} in ${state.year}" placeholder="Days" ${storageUsable ? "" : "disabled"}></td><td>${remainingMarkup}</td><td>${home}</td></tr>`;
+        const employeeCell = isManagementOverview
+          ? escapeHTML(person)
+          : `<button type="button" class="employee-year-link" data-action="show-year" data-person="${escapeHTML(person)}" aria-label="View ${escapeHTML(person)}'s annual plan">${escapeHTML(person)}</button>`;
+        const teamCell = isManagementOverview ? `<td>${escapeHTML(teamById(team).name)}</td>` : "";
+        return `<tr><td>${employeeCell}</td>${teamCell}<td>${vacation}</td><td><input class="vacation-quota-input" type="number" min="0" max="366" step="1" inputmode="numeric" data-action="set-vacation-quota" data-team="${team}" data-person="${escapeHTML(person)}" data-year="${state.year}" value="${quota == null ? "" : quota}" aria-label="Annual vacation quota for ${escapeHTML(person)} in ${state.year}" placeholder="Days" ${storageUsable ? "" : "disabled"}></td><td>${remainingMarkup}</td><td>${home}</td></tr>`;
       }).join("");
-      return `<section class="annual-summary" aria-labelledby="annual-summary-title"><h2 id="annual-summary-title">Annual totals</h2><table><thead><tr><th scope="col">Employee</th><th scope="col">Vacation days marked</th><th scope="col">Annual quota</th><th scope="col">Remaining</th><th scope="col">Home Office days</th></tr></thead><tbody>${rows}</tbody></table><p class="vacation-quota-note">Quota is set per employee and year. It counts weekdays except Portuguese national public holidays; marking vacation beyond the quota is blocked. A blank quota is not enforced.</p></section>`;
+      const teamHeader = isManagementOverview ? `<th scope="col">Team</th>` : "";
+      return `<section class="annual-summary" aria-labelledby="annual-summary-title"><h2 id="annual-summary-title">Annual totals</h2><table><thead><tr><th scope="col">Employee</th>${teamHeader}<th scope="col">Vacation days marked</th><th scope="col">Annual quota</th><th scope="col">Remaining</th><th scope="col">Home Office days</th></tr></thead><tbody>${rows}</tbody></table><p class="vacation-quota-note">Quota is set per employee and year. It counts weekdays except Portuguese national public holidays; marking vacation beyond the quota is blocked. A blank quota is not enforced.</p></section>`;
     }
     function matchingEmployee(name, people) {
       const key = normalizeName(name.trim().replace(/\s+/g, " "));
       return key ? people.find((person) => normalizeName(person) === key) || "" : "";
     }
     function employeeControl(people) {
-      const value = state.employeeInput || state.selectedEmployee;
+      const value = state.employeeInput;
       const selected = matchingEmployee(value, people);
       const options = people.map((person) => `<option value="${escapeHTML(person)}"></option>`).join("");
-      const action = selected ? "Select to mark" : "Add";
-      return `<form class="employee-form" data-form="employee"><div class="employee-field"><label for="employee-name">Employee to mark or add</label><input id="employee-name" name="name" type="text" list="employee-options" maxlength="60" autocomplete="off" placeholder="Select or type a name" value="${escapeHTML(value)}" required ${storageUsable ? "" : "disabled"}><datalist id="employee-options">${options}</datalist></div><button class="primary-button" type="submit" data-employee-submit ${!storageUsable || !value.trim() ? "disabled" : ""}>${action}</button></form>`;
+      const action = selected ? "Already added" : "Add employee";
+      return `<form class="employee-form" data-form="employee"><div class="employee-field"><label for="employee-name">Add employee</label><input id="employee-name" name="name" type="text" list="employee-options" maxlength="60" autocomplete="off" placeholder="Enter a new employee name" value="${escapeHTML(value)}" required ${storageUsable ? "" : "disabled"}><datalist id="employee-options">${options}</datalist></div><button class="primary-button" type="submit" data-employee-submit ${!storageUsable || !value.trim() || Boolean(selected) ? "disabled" : ""}>${action}</button></form>`;
     }
     function employeeMiniMonth(person, month, holidays) {
       const offset = weekdayIndex(state.year, month, 1);
@@ -1374,15 +1476,16 @@
     }
     function calendarPage() {
       const team = teamById(state.team);
-      const people = data.employees[state.team];
+      const isManagementOverview = state.team === "management";
+      const people = calendarPeople(state.team);
       const holidays = getHolidays(state.year);
       return `<section class="surface">
-        <div class="subhead"><nav class="crumbs" aria-label="Breadcrumb">${crumb("Teams", "teams")}<span class="crumb-separator">/</span><button type="button" class="crumb" data-page="months">${team.name}</button><span class="crumb-separator">/</span><span>${months[state.month]} ${state.year}</span></nav><div class="calendar-subhead-row"><div><p class="eyebrow">${team.name} · Employee schedule</p><h1>${months[state.month]} ${state.year}</h1></div><div class="employee-actions">${employeeControl(people)}</div>${monthControl()}</div></div>
-        <div class="calendar-tools"><p class="instruction">Select an employee, then click a day in their row to add or change a mark. Drag a mark to an adjacent empty weekday to move it. No type is preselected.</p></div>
+        <div class="subhead"><nav class="crumbs" aria-label="Breadcrumb">${crumb("Teams", "teams")}<span class="crumb-separator">/</span><button type="button" class="crumb" data-page="months">${team.name}</button><span class="crumb-separator">/</span><span>${months[state.month]} ${state.year}</span></nav><div class="calendar-subhead-row"><div><p class="eyebrow">${team.name} · Employee schedule</p><h1>${months[state.month]} ${state.year}</h1></div>${isManagementOverview ? "" : `<div class="employee-actions">${employeeControl(people.map(({ person }) => person))}</div>`}${monthControl()}</div></div>
+        <div class="calendar-tools"><p class="instruction">${isManagementOverview ? "Global monthly view of Carla's Team and Angela's Team. Click an employee's name to select them, then click a day in their row to add, change, or remove that team's mark. Changes are saved to the original team." : "Click an employee's name to select them, then click a day in their row to add or change a mark. Drag a mark to an adjacent empty weekday to move it."}</p></div>
         ${monthHolidayPanel(holidays)}
-        ${people.length ? rosterTable(people, holidays) : `<p class="empty-roster">Add employees to start marking Vacation, Home Office, and Compensation days.</p>`}
+        ${people.length ? rosterTable(people, holidays, isManagementOverview) : `<p class="empty-roster">${isManagementOverview ? "Add employees to Carla's Team or Angela's Team to see their monthly marks here." : "Add employees to start marking Vacation, Home Office, and Compensation days."}</p>`}
         <div class="legend"><span class="legend-item"><i class="legend-chip">V</i>Vacation</span><span class="legend-item"><i class="legend-chip home-chip">H</i>Home Office</span><span class="legend-item"><i class="legend-chip compensation-chip">C</i>Compensation</span><span class="legend-item"><i class="legend-chip holiday-chip">●</i>National public holiday</span><span class="legend-item">All mark types are unavailable on weekends. National public holidays are allowed.</span></div>
-        ${annualSummary(people)}
+        ${annualSummary(people, isManagementOverview)}
         <div class="storage-note">Data is shared with everyone who opens this calendar. Portuguese national public holidays are shown.</div>
       </section>`;
     }
@@ -1391,8 +1494,9 @@
       if (!pending) return "";
       const [year, month, day] = pending.date.split("-").map(Number);
       const weekend = isWeekend(year, month - 1, day);
+      const sourceTeamId = pending.team || state.team;
       const currentMark = data.marks.find((mark) =>
-        mark.team === state.team && mark.date === pending.date && normalizeName(mark.person) === normalizeName(pending.person)
+        mark.team === sourceTeamId && mark.date === pending.date && normalizeName(mark.person) === normalizeName(pending.person)
       );
       const choices = Object.entries(markTypes).map(([kind, type]) => {
         const unavailable = weekend;
@@ -1406,7 +1510,7 @@
       const clearButton = currentMark
         ? `<button type="button" class="clear-mark" data-action="clear-mark" ${storageUsable ? "" : "disabled"}>Remove mark</button>`
         : `<span></span>`;
-      return `<div class="dialog-backdrop" data-dialog-backdrop><section class="mark-dialog" role="dialog" aria-modal="true" aria-labelledby="mark-dialog-title" aria-describedby="mark-dialog-description"><div class="mark-dialog-header"><div><p class="eyebrow">Employee: ${escapeHTML(pending.person)}</p><h2 id="mark-dialog-title">Choose a mark type</h2><p class="mark-dialog-description" id="mark-dialog-description">${day} ${months[month - 1]} ${year}</p></div><button type="button" class="dialog-close" data-action="close-mark" aria-label="Close">×</button></div>${currentLabel}<div class="mark-choices">${choices}</div><div class="mark-dialog-footer">${clearButton}<button type="button" class="crumb" data-action="close-mark">Cancel</button></div></section></div>`;
+      return `<div class="dialog-backdrop" data-dialog-backdrop><section class="mark-dialog" role="dialog" aria-modal="true" aria-labelledby="mark-dialog-title" aria-describedby="mark-dialog-description"><div class="mark-dialog-header"><div><p class="eyebrow">Employee: ${escapeHTML(pending.person)}${sourceTeamId !== state.team ? ` · ${escapeHTML(teamById(sourceTeamId).name)}` : ""}</p><h2 id="mark-dialog-title">Choose a mark type</h2><p class="mark-dialog-description" id="mark-dialog-description">${day} ${months[month - 1]} ${year}</p></div><button type="button" class="dialog-close" data-action="close-mark" aria-label="Close">×</button></div>${currentLabel}<div class="mark-choices">${choices}</div><div class="mark-dialog-footer">${clearButton}<button type="button" class="crumb" data-action="close-mark">Cancel</button></div></section></div>`;
     }
     function marketDialog() {
       const pending = state.pendingMarket;
@@ -1425,7 +1529,7 @@
       const clearButton = currentMarkets.size
         ? `<button type="button" class="clear-mark" data-action="clear-market" ${storageUsable ? "" : "disabled"}>Clear selection</button>`
         : `<span></span>`;
-      return `<div class="dialog-backdrop" data-market-backdrop><section class="mark-dialog" role="dialog" aria-modal="true" aria-labelledby="market-dialog-title" aria-describedby="market-dialog-description"><div class="mark-dialog-header"><div><p class="eyebrow">Employee: ${escapeHTML(pending.person)}</p><h2 id="market-dialog-title">Choose markets</h2><p class="mark-dialog-description" id="market-dialog-description">${months[pending.month]} ${pending.year}. Selected markets are assigned on every non-vacation day.</p></div><button type="button" class="dialog-close" data-action="close-market" aria-label="Close">×</button></div>${currentLabel}<div class="mark-choices market-choices">${choices}</div><div class="mark-dialog-footer">${clearButton}<button type="button" class="crumb" data-action="close-market">Cancel</button><button type="button" class="primary-button" data-action="save-market-selection" ${storageUsable ? "" : "disabled"}>Save markets</button></div></section></div>`;
+      return `<div class="dialog-backdrop" data-market-backdrop><section class="mark-dialog" role="dialog" aria-modal="true" aria-labelledby="market-dialog-title" aria-describedby="market-dialog-description"><div class="mark-dialog-header"><div><p class="eyebrow">Employee: ${escapeHTML(pending.person)}${pending.team !== state.team ? ` · ${escapeHTML(team.name)}` : ""}</p><h2 id="market-dialog-title">Choose markets</h2><p class="mark-dialog-description" id="market-dialog-description">${months[pending.month]} ${pending.year}. Selected markets are assigned on every non-vacation day.</p></div><button type="button" class="dialog-close" data-action="close-market" aria-label="Close">×</button></div>${currentLabel}<div class="mark-choices market-choices">${choices}</div><div class="mark-dialog-footer">${clearButton}<button type="button" class="crumb" data-action="close-market">Cancel</button><button type="button" class="primary-button" data-action="save-market-selection" ${storageUsable ? "" : "disabled"}>Save markets</button></div></section></div>`;
     }
     function marketCoverDialog() {
       const pending = state.pendingMarketCover;
@@ -1434,25 +1538,29 @@
       if (!team) return "";
       const [year, month, day] = pending.date.split("-").map(Number);
       const markets = [...marketsForPersonMonth(team.id, year, month - 1, pending.person)];
-      const availablePeople = data.employees[team.id].filter((person) =>
-        normalizeName(person) !== normalizeName(pending.person) && !hasVacationMark(team.id, person, pending.date)
-      );
-      const choices = markets.map((market) => {
-        const existing = marketCoverFor(team.id, pending.date, pending.person, market);
+      const coverOptions = markets.map((market) => {
+        const sourceTeamId = team.id === "management" ? marketTeamId(market) : team.id;
+        const availablePeople = (data.employees[sourceTeamId] || []).filter((person) =>
+          normalizeName(person) !== normalizeName(pending.person) && !hasVacationMark(sourceTeamId, person, pending.date)
+        );
+        const existing = marketCoverFor(sourceTeamId, pending.date, pending.person, market);
         const selected = existing && availablePeople.some((person) => normalizeName(person) === normalizeName(existing.person))
           ? existing.person
           : "";
         const options = availablePeople.map((person) =>
           `<option value="${escapeHTML(person)}"${normalizeName(person) === normalizeName(selected) ? " selected" : ""}>${escapeHTML(person)}</option>`
         ).join("");
-        return `<label class="market-cover-row"><span><span aria-hidden="true">${marketFlag(market)}</span> ${escapeHTML(market)}</span><select data-action="set-market-cover" data-market="${escapeHTML(market)}" ${storageUsable && availablePeople.length ? "" : "disabled"}><option value="">${availablePeople.length ? "Not assigned" : "No colleagues available"}</option>${options}</select></label>`;
-      }).join("");
+        return { market, availablePeople, options };
+      });
+      const choices = coverOptions.map(({ market, availablePeople, options }) =>
+        `<label class="market-cover-row"><span><span aria-hidden="true">${marketFlag(market)}</span> ${escapeHTML(market)}</span><select data-action="set-market-cover" data-market="${escapeHTML(market)}" ${storageUsable && availablePeople.length ? "" : "disabled"}><option value="">${availablePeople.length ? "Not assigned" : "No colleagues available"}</option>${options}</select></label>`
+      ).join("");
       const message = !markets.length
         ? `<p class="current-mark">No markets are selected for ${escapeHTML(pending.person)} this month.</p>`
-        : availablePeople.length
+        : coverOptions.some(({ availablePeople }) => availablePeople.length)
           ? `<p class="current-mark">Choose a colleague who is available on ${day} ${months[month - 1]} ${year} for each market.</p>`
           : `<p class="current-mark" role="alert">No other colleague is available on this day. These markets remain unassigned.</p>`;
-      return `<div class="dialog-backdrop" data-market-cover-backdrop><section class="mark-dialog market-cover-dialog" role="dialog" aria-modal="true" aria-labelledby="market-cover-title" aria-describedby="market-cover-description"><div class="mark-dialog-header"><div><p class="eyebrow">Vacation cover · ${escapeHTML(pending.person)}</p><h2 id="market-cover-title">Assign market cover</h2><p class="mark-dialog-description" id="market-cover-description">${day} ${months[month - 1]} ${year}</p></div><button type="button" class="dialog-close" data-action="close-market-cover" aria-label="Close">×</button></div>${message}${choices ? `<div class="market-cover-choices">${choices}</div>` : ""}<div class="mark-dialog-footer"><span></span><button type="button" class="crumb" data-action="close-market-cover">Done</button></div></section></div>`;
+      return `<div class="dialog-backdrop" data-market-cover-backdrop><section class="mark-dialog market-cover-dialog" role="dialog" aria-modal="true" aria-labelledby="market-cover-title" aria-describedby="market-cover-description"><div class="mark-dialog-header"><div><p class="eyebrow">Vacation cover · ${escapeHTML(pending.person)}${pending.team !== state.team ? ` · ${escapeHTML(team.name)}` : ""}</p><h2 id="market-cover-title">Assign market cover</h2><p class="mark-dialog-description" id="market-cover-description">${day} ${months[month - 1]} ${year}</p></div><button type="button" class="dialog-close" data-action="close-market-cover" aria-label="Close">×</button></div>${message}${choices ? `<div class="market-cover-choices">${choices}</div>` : ""}<div class="mark-dialog-footer"><span></span><button type="button" class="crumb" data-action="close-market-cover">Done</button></div></section></div>`;
     }
     function render() {
       const page = state.view === "markets"
@@ -1478,9 +1586,11 @@
       const existing = matchingEmployee(cleaned, people);
       if (existing) {
         state.selectedEmployee = existing;
-        state.employeeInput = existing;
+        state.selectedTeam = state.team;
+        state.employeeInput = "";
         render();
-        app.querySelector("#employee-name")?.focus();
+        [...app.querySelectorAll('[data-action="select-employee"]')]
+          .find((button) => normalizeName(button.dataset.person) === normalizeName(existing))?.focus();
         return;
       }
       const nextData = {
@@ -1489,34 +1599,38 @@
       };
       if (saveData(nextData)) {
         state.selectedEmployee = cleaned;
-        state.employeeInput = cleaned;
+        state.selectedTeam = state.team;
+        state.employeeInput = "";
       }
       render();
     }
     function setMark(kind) {
       const pending = state.pendingMark;
-      if (!pending || !storageUsable || !Object.hasOwn(markTypes, kind) || normalizeName(state.selectedEmployee) !== normalizeName(pending.person)) return;
+      if (!pending || !storageUsable || !Object.hasOwn(markTypes, kind)) return;
+      const teamId = pending.team || state.team;
+      if ((state.team === "management" ? !operationalTeamIds().includes(teamId) : teamId !== state.team) ||
+          state.selectedTeam !== teamId || normalizeName(state.selectedEmployee) !== normalizeName(pending.person)) return;
       const { person, date } = pending;
       const [year, month, day] = date.split("-").map(Number);
-      if (!validDate(date) || !data.employees[state.team].some((name) => normalizeName(name) === normalizeName(person))) return;
+      if (!validDate(date) || !data.employees[teamId].some((name) => normalizeName(name) === normalizeName(person))) return;
       if (isWeekend(year, month - 1, day)) return;
-      const current = data.marks.find((mark) => mark.team === state.team && mark.date === date && normalizeName(mark.person) === normalizeName(person));
-      const quota = vacationQuotaFor(state.team, year, person);
+      const current = data.marks.find((mark) => mark.team === teamId && mark.date === date && normalizeName(mark.person) === normalizeName(person));
+      const quota = vacationQuotaFor(teamId, year, person);
       if (kind === "vacation" && current?.kind !== "vacation" && quota != null &&
-          countsTowardVacationQuota(date, getHolidays(year)) && vacationQuotaUsed(state.team, year, person) >= quota) {
+          countsTowardVacationQuota(date, getHolidays(year)) && vacationQuotaUsed(teamId, year, person) >= quota) {
         window.alert(`${person}'s annual vacation quota is ${quota} ${quota === 1 ? "day" : "days"}. The marked days have reached this limit.`);
         return;
       }
-      const remaining = data.marks.filter((mark) => !(mark.team === state.team && mark.date === date && normalizeName(mark.person) === normalizeName(person)));
-      const marks = current?.kind === kind ? data.marks : [...remaining, { team: state.team, person, date, kind }];
+      const remaining = data.marks.filter((mark) => !(mark.team === teamId && mark.date === date && normalizeName(mark.person) === normalizeName(person)));
+      const marks = current?.kind === kind ? data.marks : [...remaining, { team: teamId, person, date, kind }];
       state.pendingMark = null;
-      invalidateMarketHolidayView(state.team, date);
+      invalidateMarketHolidayView(teamId, date);
       saveAndRender({ employees: data.employees, marks });
     }
-    function setVacationQuota(person, year, value, input) {
+    function setVacationQuota(person, year, value, input, teamId = state.team) {
       if (!storageUsable || !Number.isInteger(year) || year < 1 || year > 9999) return;
-      const team = teamById(state.team);
-      const canonicalPerson = data.employees[team?.id]?.find((name) => normalizeName(name) === normalizeName(person));
+      const team = teamById(teamId);
+      const canonicalPerson = data.employees[teamId]?.find((name) => normalizeName(name) === normalizeName(person));
       if (!team || !canonicalPerson) return;
       const cleanedValue = value.trim();
       const days = cleanedValue ? Number(cleanedValue) : null;
@@ -1527,21 +1641,24 @@
       }
       input.setCustomValidity("");
       const isSameQuota = (quota) =>
-        quota.team === team.id && quota.year === year &&
+        quota.team === teamId && quota.year === year &&
         normalizeName(quota.person) === normalizeName(canonicalPerson);
       const vacationQuotas = data.vacationQuotas.filter((quota) => !isSameQuota(quota));
-      if (days !== null) vacationQuotas.push({ team: team.id, year, person: canonicalPerson, days });
+      if (days !== null) vacationQuotas.push({ team: teamId, year, person: canonicalPerson, days });
       saveData({ ...data, vacationQuotas });
       render();
     }
     function clearMark() {
       const pending = state.pendingMark;
-      if (!pending || !storageUsable || normalizeName(state.selectedEmployee) !== normalizeName(pending.person)) return;
+      if (!pending || !storageUsable) return;
+      const teamId = pending.team || state.team;
+      if ((state.team === "management" ? !operationalTeamIds().includes(teamId) : teamId !== state.team) ||
+          state.selectedTeam !== teamId || normalizeName(state.selectedEmployee) !== normalizeName(pending.person)) return;
       state.pendingMark = null;
       const marks = data.marks.filter((mark) =>
-        !(mark.team === state.team && mark.date === pending.date && normalizeName(mark.person) === normalizeName(pending.person))
+        !(mark.team === teamId && mark.date === pending.date && normalizeName(mark.person) === normalizeName(pending.person))
       );
-      invalidateMarketHolidayView(state.team, pending.date);
+      invalidateTeamMarketHolidayViews(teamId, pending.date);
       saveAndRender({ employees: data.employees, marks });
     }
     function setMarket(market) {
@@ -1566,77 +1683,94 @@
       const team = teamById(pending?.team);
       if (!pending || !storageUsable || !team?.countries?.length ||
           !Number.isInteger(pending.year) || !Number.isInteger(pending.month)) return;
-      const person = data.employees[team.id].find((name) => normalizeName(name) === normalizeName(pending.person));
+      const person = aggregatePeople(team.id).find((name) => normalizeName(name) === normalizeName(pending.person));
       if (!person) return;
       const selectedMarkets = [...new Set(pending.markets.filter((market) => team.countries.includes(market)))];
-      const isSamePlan = (item) =>
-        item.team === team.id && item.year === pending.year && item.month === pending.month &&
-        normalizeName(item.person) === normalizeName(person);
-      const marketAssignments = [
-        ...data.marketAssignments.filter((item) => !isSamePlan(item)),
-        ...selectedMarkets.map((market) => ({
-          team: team.id, year: pending.year, month: pending.month, person, market
-        }))
-      ];
-      const marketPlans = [
-        ...data.marketPlans.filter((item) => !isSamePlan(item)),
-        { team: team.id, year: pending.year, month: pending.month, person }
-      ];
-      const selectedSet = new Set(selectedMarkets);
-      const marketCovers = data.marketCovers.filter((cover) =>
-        !(cover.team === team.id && normalizeName(cover.owner) === normalizeName(person) &&
-          cover.date.startsWith(`${pending.year}-${String(pending.month + 1).padStart(2, "0")}-`) &&
-          !selectedSet.has(cover.market))
-      );
-      invalidateMarketHolidayView(team.id, `${pending.year}-${String(pending.month + 1).padStart(2, "0")}-01`);
+      let marketAssignments = [...data.marketAssignments];
+      let marketPlans = [...data.marketPlans];
+      let marketCovers = [...data.marketCovers];
+      const targetTeamIds = team.id === "management" ? operationalTeamIds() : [team.id];
+      targetTeamIds.forEach((targetTeamId) => {
+        const targetTeam = teamById(targetTeamId);
+        const canonicalPerson = (data.employees[targetTeamId] || []).find((name) =>
+          normalizeName(name) === normalizeName(person)
+        );
+        if (!canonicalPerson) return;
+        const targetMarkets = selectedMarkets.filter((market) => targetTeam.countries.includes(market));
+        const isSamePlan = (item) =>
+          item.team === targetTeamId && item.year === pending.year && item.month === pending.month &&
+          normalizeName(item.person) === normalizeName(canonicalPerson);
+        marketAssignments = [
+          ...marketAssignments.filter((item) => !isSamePlan(item)),
+          ...targetMarkets.map((market) => ({
+            team: targetTeamId, year: pending.year, month: pending.month, person: canonicalPerson, market
+          }))
+        ];
+        marketPlans = [
+          ...marketPlans.filter((item) => !isSamePlan(item)),
+          { team: targetTeamId, year: pending.year, month: pending.month, person: canonicalPerson }
+        ];
+        const selectedSet = new Set(targetMarkets);
+        marketCovers = marketCovers.filter((cover) =>
+          !(cover.team === targetTeamId && normalizeName(cover.owner) === normalizeName(canonicalPerson) &&
+            cover.date.startsWith(`${pending.year}-${String(pending.month + 1).padStart(2, "0")}-`) &&
+            !selectedSet.has(cover.market))
+        );
+        invalidateTeamMarketHolidayViews(targetTeamId, `${pending.year}-${String(pending.month + 1).padStart(2, "0")}-01`);
+      });
+      if (team.id === "management") invalidateMarketHolidayView("management", `${pending.year}-${String(pending.month + 1).padStart(2, "0")}-01`);
       if (saveData({ ...data, marketAssignments, marketPlans, marketCovers })) state.pendingMarket = null;
       render();
       if (!state.pendingMarket) {
         [...app.querySelectorAll('[data-action="choose-employee-markets"]')]
-          .find((button) => normalizeName(button.dataset.person) === normalizeName(person))?.focus();
+          .find((button) => button.dataset.team === team.id &&
+            normalizeName(button.dataset.person) === normalizeName(person))?.focus();
       }
     }
     function setMarketCover(market, coverPerson) {
       const pending = state.pendingMarketCover;
       const team = teamById(pending?.team);
       if (!pending || !storageUsable || !team?.countries?.includes(market) ||
-          !hasVacationMark(pending.team, pending.person, pending.date) ||
+          !hasVacationMark(team.id, pending.person, pending.date) ||
           !marketsForPersonMonth(pending.team, Number(pending.date.slice(0, 4)), Number(pending.date.slice(5, 7)) - 1, pending.person).has(market)) return;
-      const availablePeople = team && data.employees[team.id].filter((person) =>
-        normalizeName(person) !== normalizeName(pending.person) && !hasVacationMark(team.id, person, pending.date)
+      const sourceTeamId = team.id === "management" ? marketTeamId(market) : team.id;
+      const sourceTeam = teamById(sourceTeamId);
+      if (!sourceTeam) return;
+      const availablePeople = (data.employees[sourceTeamId] || []).filter((person) =>
+        normalizeName(person) !== normalizeName(pending.person) && !hasVacationMark(sourceTeamId, person, pending.date)
       );
       if (coverPerson && !availablePeople?.some((person) => normalizeName(person) === normalizeName(coverPerson))) return;
       const marketCovers = data.marketCovers.filter((cover) =>
-        !(cover.team === team.id && cover.date === pending.date && cover.market === market &&
+        !(cover.team === sourceTeamId && cover.date === pending.date && cover.market === market &&
           normalizeName(cover.owner) === normalizeName(pending.person))
       );
       if (coverPerson) {
         const person = availablePeople.find((name) => normalizeName(name) === normalizeName(coverPerson));
-        marketCovers.push({ team: team.id, date: pending.date, owner: pending.person, market, person });
+        marketCovers.push({ team: sourceTeamId, date: pending.date, owner: pending.person, market, person });
       }
       const year = Number(pending.date.slice(0, 4));
       const month = Number(pending.date.slice(5, 7)) - 1;
       const personKey = normalizeName(pending.person);
       const hasPlan = data.marketPlans.some((plan) =>
-        plan.team === team.id && plan.year === year && plan.month === month &&
+        plan.team === sourceTeamId && plan.year === year && plan.month === month &&
         normalizeName(plan.person) === personKey
       );
-      const selectedMarkets = marketsForPersonMonth(team.id, year, month, pending.person);
+      const selectedMarkets = marketsForPersonMonth(sourceTeamId, year, month, pending.person);
       const isSamePlan = (item) =>
-        item.team === team.id && item.year === year && item.month === month &&
+        item.team === sourceTeamId && item.year === year && item.month === month &&
         normalizeName(item.person) === personKey;
       const marketPlans = hasPlan
         ? data.marketPlans
-        : [...data.marketPlans, { team: team.id, year, month, person: pending.person }];
+        : [...data.marketPlans, { team: sourceTeamId, year, month, person: pending.person }];
       const marketAssignments = hasPlan
         ? data.marketAssignments
         : [
           ...data.marketAssignments.filter((assignment) => !isSamePlan(assignment)),
           ...[...selectedMarkets].map((selectedMarket) => ({
-            team: team.id, year, month, person: pending.person, market: selectedMarket
+            team: sourceTeamId, year, month, person: pending.person, market: selectedMarket
           }))
         ];
-      invalidateMarketHolidayView(team.id, pending.date);
+      invalidateTeamMarketHolidayViews(sourceTeamId, pending.date);
       saveAndRender({ ...data, marketAssignments, marketPlans, marketCovers });
       [...app.querySelectorAll('[data-action="set-market-cover"]')]
         .find((select) => select.dataset.market === market)?.focus();
@@ -1647,7 +1781,8 @@
       render();
       if (!pending) return;
       [...app.querySelectorAll('[data-action="choose-mark"]')]
-        .find((button) => button.dataset.date === pending.date && normalizeName(button.dataset.person) === normalizeName(pending.person))
+        .find((button) => button.dataset.date === pending.date && (button.dataset.team || state.team) === (pending.team || state.team) &&
+          normalizeName(button.dataset.person) === normalizeName(pending.person))
         ?.focus();
     }
     function closeMarketDialog() {
@@ -1656,7 +1791,8 @@
       render();
       if (!pending) return;
       [...app.querySelectorAll('[data-action="choose-employee-markets"]')]
-        .find((button) => normalizeName(button.dataset.person) === normalizeName(pending.person))
+        .find((button) => button.dataset.team === pending.team &&
+          normalizeName(button.dataset.person) === normalizeName(pending.person))
         ?.focus();
     }
     function closeMarketCoverDialog() {
@@ -1665,14 +1801,16 @@
       render();
       if (!pending) return;
       [...app.querySelectorAll('[data-action="choose-market-cover"]')]
-        .find((button) => button.dataset.date === pending.date && normalizeName(button.dataset.person) === normalizeName(pending.person))
+        .find((button) => button.dataset.team === pending.team && button.dataset.date === pending.date &&
+          normalizeName(button.dataset.person) === normalizeName(pending.person))
         ?.focus();
     }
     function removeEmployee(person) {
       if (!window.confirm(`Remove ${person} and all of their marks from this team?`)) return;
       const personKey = normalizeName(person);
-      if (normalizeName(state.selectedEmployee) === personKey) {
+      if (state.team === state.selectedTeam && normalizeName(state.selectedEmployee) === personKey) {
         state.selectedEmployee = "";
+        state.selectedTeam = "";
         state.employeeInput = "";
       }
       marketHolidayViews.clear();
@@ -1695,15 +1833,15 @@
       const source = state.dragMark;
       if (!source || source.kind !== "vacation" || !target?.dataset.date || !validDate(target.dataset.date)) return false;
       const year = Number(source.date.slice(0, 4));
-      const quota = vacationQuotaFor(state.team, year, source.person);
+      const quota = vacationQuotaFor(source.team, year, source.person);
       if (quota == null) return false;
       const sourceMark = data.marks.find((mark) =>
-        mark.team === state.team && mark.date === source.date &&
+        mark.team === source.team && mark.date === source.date &&
         normalizeName(mark.person) === normalizeName(source.person)
       );
       if (!sourceMark || sourceMark.kind !== "vacation") return false;
       const holidays = getHolidays(year);
-      const projectedUsage = vacationQuotaUsed(state.team, year, source.person) -
+      const projectedUsage = vacationQuotaUsed(source.team, year, source.person) -
         Number(countsTowardVacationQuota(source.date, holidays)) +
         Number(countsTowardVacationQuota(target.dataset.date, holidays));
       return projectedUsage > quota;
@@ -1711,16 +1849,17 @@
     function canMoveMarkTo(target) {
       const source = state.dragMark;
       if (!source || !target || target.disabled || !storageUsable) return false;
-      if (normalizeName(state.selectedEmployee) !== normalizeName(source.person) ||
+      if ((target.dataset.team || state.team) !== source.team) return false;
+      if (state.selectedTeam !== source.team || normalizeName(state.selectedEmployee) !== normalizeName(source.person) ||
           normalizeName(target.dataset.person) !== normalizeName(source.person)) return false;
       const sourceMark = data.marks.find((mark) =>
-        mark.team === state.team && mark.date === source.date && normalizeName(mark.person) === normalizeName(source.person)
+        mark.team === source.team && mark.date === source.date && normalizeName(mark.person) === normalizeName(source.person)
       );
       if (!sourceMark || sourceMark.kind !== source.kind || !validDate(target.dataset.date)) return false;
       const [year, month, day] = target.dataset.date.split("-").map(Number);
       if (isWeekend(year, month - 1, day)) return false;
       if (data.marks.some((mark) =>
-        mark.team === state.team && mark.date === target.dataset.date && normalizeName(mark.person) === normalizeName(source.person)
+        mark.team === source.team && mark.date === target.dataset.date && normalizeName(mark.person) === normalizeName(source.person)
       )) return false;
       if (sourceMark.kind === "vacation" && vacationMoveExceedsQuota(target)) return false;
       const sourceTime = Date.parse(`${source.date}T00:00:00Z`);
@@ -1764,15 +1903,20 @@
         state.pendingMarketCover = null;
         state.annualPerson = "";
         state.dragMark = null;
+        state.selectedEmployee = "";
+        state.selectedTeam = "";
+        state.employeeInput = "";
         render();
         return;
       }
       if (button.dataset.action === "choose-employee-markets") {
-        const team = teamById(state.team);
-        const person = data.employees[state.team]?.find((name) => normalizeName(name) === normalizeName(button.dataset.person));
-        if (state.view !== "markets" || !team?.countries?.length || !person) return;
+        const sourceTeamId = button.dataset.team || state.team;
+        const team = teamById(sourceTeamId);
+        const person = (data.employees[sourceTeamId] || []).find((name) => normalizeName(name) === normalizeName(button.dataset.person));
+        if (state.view !== "markets" || !team?.countries?.length ||
+            (state.team === "management" && !operationalTeamIds().includes(sourceTeamId)) || !person) return;
         state.pendingMarket = {
-          team: team.id,
+          team: sourceTeamId,
           person,
           year: state.year,
           month: state.month,
@@ -1782,12 +1926,14 @@
         app.querySelector('[data-action="select-market"]:not(:disabled)')?.focus();
         return;
       } else if (button.dataset.action === "choose-market-cover") {
-        const team = teamById(state.team);
-        const person = data.employees[state.team]?.find((name) => normalizeName(name) === normalizeName(button.dataset.person));
-        if (state.view !== "markets" || !team?.countries?.length || !person ||
-            !validDate(button.dataset.date) || !hasVacationMark(team.id, person, button.dataset.date) ||
-            !marketsForPersonMonth(team.id, state.year, state.month, person).size) return;
-        state.pendingMarketCover = { team: team.id, person, date: button.dataset.date };
+        const sourceTeamId = button.dataset.team || state.team;
+        const team = teamById(sourceTeamId);
+        const person = (data.employees[sourceTeamId] || []).find((name) => normalizeName(name) === normalizeName(button.dataset.person));
+        if (state.view !== "markets" || !team?.countries?.length ||
+            (state.team === "management" && !operationalTeamIds().includes(sourceTeamId)) || !person ||
+            !validDate(button.dataset.date) || !hasVacationMark(sourceTeamId, person, button.dataset.date) ||
+            !marketsForPersonMonth(sourceTeamId, state.year, state.month, person).size) return;
+        state.pendingMarketCover = { team: sourceTeamId, person, date: button.dataset.date };
         render();
         app.querySelector('[data-action="set-market-cover"]:not(:disabled)')?.focus();
         return;
@@ -1810,9 +1956,26 @@
         marketHolidayViews.delete(`${state.team}:${state.year}:${state.month}`);
         render();
         return;
+      } else if (button.dataset.action === "select-employee") {
+        const sourceTeamId = button.dataset.team || state.team;
+        const person = (data.employees[sourceTeamId] || []).find((name) =>
+          normalizeName(name) === normalizeName(button.dataset.person)
+        );
+        if (!person || (state.team === "management" && !operationalTeamIds().includes(sourceTeamId)) ||
+            (state.team !== "management" && sourceTeamId !== state.team)) return;
+        state.selectedEmployee = person;
+        state.selectedTeam = sourceTeamId;
+        state.employeeInput = "";
+        render();
+        [...app.querySelectorAll('[data-action="select-employee"]')]
+          .find((item) => item.dataset.team === sourceTeamId &&
+            normalizeName(item.dataset.person) === normalizeName(person))?.focus();
+        return;
       } else if (button.dataset.action === "choose-mark") {
-        if (normalizeName(state.selectedEmployee) !== normalizeName(button.dataset.person)) return;
-        state.pendingMark = { person: button.dataset.person, date: button.dataset.date };
+        const sourceTeamId = button.dataset.team || state.team;
+        if (state.selectedTeam !== sourceTeamId ||
+            normalizeName(state.selectedEmployee) !== normalizeName(button.dataset.person)) return;
+        state.pendingMark = { team: sourceTeamId, person: button.dataset.person, date: button.dataset.date };
         render();
         app.querySelector('[data-action="select-mark"]:not(:disabled)')?.focus();
         return;
@@ -1852,6 +2015,7 @@
       } else if (button.dataset.team) {
         state.team = button.dataset.team;
         state.selectedEmployee = "";
+        state.selectedTeam = "";
         state.employeeInput = "";
         state.page = "months";
       } else if (button.dataset.marketTeam) {
@@ -1865,12 +2029,14 @@
       } else if (button.dataset.teamYear) {
         state.team = button.dataset.teamYear;
         state.selectedEmployee = "";
+        state.selectedTeam = "";
         state.employeeInput = "";
         state.page = "team-year";
       } else if (button.dataset.page === "teams") {
         state.page = "teams";
         state.team = "";
         state.selectedEmployee = "";
+        state.selectedTeam = "";
         state.employeeInput = "";
       } else if (button.dataset.page === "months") {
         state.page = "months";
@@ -1901,12 +2067,14 @@
     });
     app.addEventListener("dragstart", (event) => {
       const button = event.target.closest('[data-action="choose-mark"]');
+      const sourceTeamId = button?.dataset.team || state.team;
       if (!button?.draggable || !button.dataset.markKind ||
+          state.selectedTeam !== sourceTeamId ||
           normalizeName(state.selectedEmployee) !== normalizeName(button.dataset.person)) {
         event.preventDefault();
         return;
       }
-      state.dragMark = { person: button.dataset.person, date: button.dataset.date, kind: button.dataset.markKind };
+      state.dragMark = { team: sourceTeamId, person: button.dataset.person, date: button.dataset.date, kind: button.dataset.markKind };
       event.dataTransfer.effectAllowed = "move";
       event.dataTransfer.setData("text/plain", button.dataset.date);
       button.classList.add("dragging");
@@ -1930,18 +2098,20 @@
       const target = event.target.closest('[data-action="choose-mark"]');
       if (!canMoveMarkTo(target)) {
         if (vacationMoveExceedsQuota(target)) {
-          const quota = vacationQuotaFor(state.team, Number(state.dragMark.date.slice(0, 4)), state.dragMark.person);
+          const quota = vacationQuotaFor(state.dragMark.team, Number(state.dragMark.date.slice(0, 4)), state.dragMark.person);
           window.alert(`Moving this vacation would exceed the annual quota of ${quota} ${quota === 1 ? "day" : "days"}.`);
         }
         return;
       }
       const source = state.dragMark;
       const sourceMark = data.marks.find((mark) =>
-        mark.team === state.team && mark.date === source.date && normalizeName(mark.person) === normalizeName(source.person)
+        mark.team === source.team && mark.date === source.date && normalizeName(mark.person) === normalizeName(source.person)
       );
       if (!sourceMark) return;
       const marks = data.marks.map((mark) => mark === sourceMark ? { ...mark, date: target.dataset.date } : mark);
       state.dragMark = null;
+      invalidateTeamMarketHolidayViews(source.team, source.date);
+      invalidateTeamMarketHolidayViews(source.team, target.dataset.date);
       saveAndRender({ employees: data.employees, marks });
     });
     app.addEventListener("dragend", (event) => {
@@ -1959,7 +2129,7 @@
     app.addEventListener("change", (event) => {
       const quotaInput = event.target.closest('[data-action="set-vacation-quota"]');
       if (quotaInput) {
-        setVacationQuota(quotaInput.dataset.person, Number(quotaInput.dataset.year), quotaInput.value, quotaInput);
+        setVacationQuota(quotaInput.dataset.person, Number(quotaInput.dataset.year), quotaInput.value, quotaInput, quotaInput.dataset.team || state.team);
         return;
       }
       const select = event.target.closest('[data-action="set-market-cover"]');
@@ -1970,27 +2140,11 @@
       const input = event.target.closest("#employee-name");
       if (!input) return;
       state.employeeInput = input.value;
-      const selected = matchingEmployee(input.value, data.employees[state.team]);
-      const selectedChanged = normalizeName(state.selectedEmployee) !== normalizeName(selected);
-      state.selectedEmployee = selected;
+      const alreadyAdded = Boolean(matchingEmployee(input.value, data.employees[state.team]));
       const button = app.querySelector("[data-employee-submit]");
       if (button) {
-        button.textContent = selected ? "Select to mark" : "Add";
-        button.disabled = !storageUsable || !input.value.trim();
-      }
-      if (selectedChanged) {
-        app.querySelectorAll("[data-person-row]").forEach((row) => {
-          const isSelected = normalizeName(row.dataset.personRow) === normalizeName(selected);
-          row.classList.toggle("selected-person", isSelected);
-          row.querySelectorAll('[data-action="choose-mark"]').forEach((markButton) => {
-            const [year, month, day] = markButton.dataset.date.split("-").map(Number);
-            const label = isSelected ? markButton.dataset.selectedLabel : markButton.dataset.unselectedLabel;
-            markButton.disabled = !storageUsable || !isSelected;
-            markButton.draggable = storageUsable && isSelected && Boolean(markButton.dataset.markKind) && !isWeekend(year, month - 1, day);
-            markButton.setAttribute("aria-label", label);
-            markButton.title = label;
-          });
-        });
+        button.textContent = alreadyAdded ? "Already added" : "Add employee";
+        button.disabled = !storageUsable || !input.value.trim() || alreadyAdded;
       }
     });
     app.addEventListener("submit", (event) => {
